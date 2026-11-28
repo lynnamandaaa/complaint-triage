@@ -1,0 +1,11 @@
+# Fichiers générés par Python et Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environnement Python et configuration locale
+.venv/
+.env
+
+# Données téléchargées et résultats locaux
+data/
