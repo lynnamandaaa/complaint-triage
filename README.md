@@ -47,14 +47,35 @@ Structured outputs removed Markdown fences in the observed six-case run.
 Pydantic checks field values and consistency. It does not establish whether
 the routing decision is correct.
 
-## Next steps
-
-- Publish the evaluation cases and results.
-- Add a FastAPI endpoint.
-- Handle invalid input and model failures.
 
 ## Data exploration
 
 The project also explores public complaints from the CFPB Consumer Complaint
 Database narratives archive. The downloaded dataset is excluded from this
 repository. The initial six-case evaluation used manually written examples.
+
+## Run the API
+
+With Ollama running and the model downloaded, start the API:
+
+```powershell
+python -m uvicorn app:app --reload
+```
+
+Open http://127.0.0.1:8000/docs and try `POST /triage`:
+
+```json
+{"text": "Mon compte courant est bloqué."}
+```
+
+The API returns a validated triage decision. Non-string, empty and
+whitespace-only inputs are rejected with HTTP 422.
+
+Local inference took approximately three minutes in one observed request.
+Model failures are not yet handled with dedicated API error responses.
+
+## Next steps
+
+- Publish the evaluation cases and results.
+- Improve API error handling
+- Handle invalid input and model failures.
